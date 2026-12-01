@@ -30,7 +30,7 @@ const marqueeItems2 = [
 ]
 
 export default function Home() {
-  // Lenis-like smooth scrolling via CSS
+  // Smooth anchor scrolling via CSS
   useEffect(() => {
     document.documentElement.style.scrollBehavior = 'smooth'
   }, [])
