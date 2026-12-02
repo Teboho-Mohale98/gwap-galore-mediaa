@@ -2,6 +2,7 @@
 
 import { useRef } from 'react'
 import { motion, useInView, useScroll, useTransform } from 'framer-motion'
+import { unsplash } from '@/lib/media'
 
 export default function DayOne() {
   const ref = useRef<HTMLElement>(null)
@@ -14,6 +15,17 @@ export default function DayOne() {
       ref={ref}
       className="relative py-40 overflow-hidden bg-gg-black"
     >
+      {/* Background photo, heavily darkened */}
+      <img
+        src={unsplash('1560785219-cc81ab373cd3', 1920)}
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+        decoding="async"
+        className="absolute inset-0 w-full h-full object-cover opacity-20 grayscale pointer-events-none"
+      />
+      <div className="absolute inset-0 bg-gradient-to-b from-gg-black via-transparent to-gg-black pointer-events-none" />
+
       {/* Deep red atmospheric bg */}
       <div
         className="absolute inset-0 pointer-events-none"

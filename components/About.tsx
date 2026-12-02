@@ -3,6 +3,7 @@
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 import CountUp from 'react-countup'
+import { unsplash } from '@/lib/media'
 
 const milestones = [
   { year: '2017', title: 'Founded', desc: 'Born from passion in South Africa — Gwap Galore Media opens its doors with a vision to redefine local storytelling.' },
@@ -94,7 +95,26 @@ export default function About() {
             </motion.div>
           </div>
 
-          {/* Right: Stats grid */}
+          {/* Right: photo + stats */}
+          <div>
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ delay: 0.2, duration: 0.8 }}
+            className="relative aspect-[16/10] rounded-lg overflow-hidden mb-4 ring-1 ring-white/10"
+          >
+            <img
+              src={unsplash('1779896412253-b5c31454aed9', 1200)}
+              alt="Gwap Galore Media cinema camera on set"
+              loading="lazy"
+              decoding="async"
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+            <span className="absolute bottom-4 left-4 font-heading text-[10px] tracking-[0.35em] uppercase text-white/80">
+              Behind the lens · Since 2017
+            </span>
+          </motion.div>
           <div className="grid grid-cols-2 gap-4">
             {stats.map((stat, i) => (
               <motion.div
@@ -112,6 +132,7 @@ export default function About() {
                 <p className="font-heading text-xs tracking-widest uppercase text-white/40">{stat.label}</p>
               </motion.div>
             ))}
+          </div>
           </div>
         </div>
 
