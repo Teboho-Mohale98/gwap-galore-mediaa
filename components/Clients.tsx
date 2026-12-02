@@ -2,16 +2,17 @@
 
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
+import TileBg from '@/components/TileBg'
 
 const clients = [
-  { name: 'BET Tese Festival', category: 'Entertainment', initial: 'BET' },
-  { name: 'Major League Gardens', category: 'Music & Events', initial: 'ML' },
-  { name: 'SABC 1', category: 'Broadcast TV', initial: 'S1' },
-  { name: 'Mzansi Magic', category: 'Broadcast TV', initial: 'MM' },
-  { name: 'Moja Love', category: 'Broadcast TV', initial: 'ML' },
-  { name: 'SA Fashion Intl', category: 'Fashion', initial: 'SAF' },
-  { name: 'Macufe Festival', category: 'Culture & Arts', initial: 'MAC' },
-  { name: 'Government', category: 'Municipal Projects', initial: 'GOV' },
+  { name: 'BET Tese Festival', category: 'Entertainment', initial: 'BET', img: '1505147634308-9b83c4cb46b4' },
+  { name: 'Major League Gardens', category: 'Music & Events', initial: 'ML', img: '1470229722913-7c0e2dbbafd3' },
+  { name: 'SABC 1', category: 'Broadcast TV', initial: 'S1', img: '1606920669741-c8ba74262a94' },
+  { name: 'Mzansi Magic', category: 'Broadcast TV', initial: 'MM', img: '1768222935380-0a3a76fbb42e' },
+  { name: 'Moja Love', category: 'Broadcast TV', initial: 'ML', img: '1501141178950-e7fa06e4adf5' },
+  { name: 'SA Fashion Intl', category: 'Fashion', initial: 'SAF', img: '1733322992706-1210ca79f4df' },
+  { name: 'Macufe Festival', category: 'Culture & Arts', initial: 'MAC', img: '1772268337010-03e52e5b9a11' },
+  { name: 'Government', category: 'Municipal Projects', initial: 'GOV', img: '1581006867287-9f90a3f3a8b0' },
 ]
 
 const testimonials = [
@@ -20,18 +21,21 @@ const testimonials = [
     author: 'Event Director',
     company: 'Major Cultural Event',
     initials: 'ED',
+    img: '1560172859-9db9c0b99820',
   },
   {
     quote: 'The team delivered exceptional wedding coverage — every frame told our story beautifully. The highlight film brought us to tears. Pure artistry.',
     author: 'Happy Bride',
     company: 'Wedding Client',
     initials: 'HB',
+    img: '1695281535578-ce371088bb3e',
   },
   {
     quote: 'Our brand documentary came out better than we imagined. They understood our vision and elevated it beyond what we thought possible. Outstanding work.',
     author: 'Brand Manager',
     company: 'Corporate Client',
     initials: 'BM',
+    img: '1632187981988-40f3cbaeef5e',
   },
 ]
 
@@ -110,8 +114,9 @@ export default function Clients() {
               initial={{ opacity: 0, scale: 0.9 }}
               animate={inView ? { opacity: 1, scale: 1 } : {}}
               transition={{ delay: 0.3 + i * 0.07, duration: 0.5 }}
-              className="glass-card rounded-lg p-5 text-center group hover:border-red-900/30 transition-all duration-300 cursor-default"
+              className="relative isolate overflow-hidden glass-card rounded-lg p-5 text-center group hover:border-red-900/30 transition-all duration-300 cursor-default"
             >
+              <TileBg img={client.img} width={500} />
               <div className="w-14 h-14 rounded-full bg-red-950/30 border border-red-900/20 flex items-center justify-center mx-auto mb-3 group-hover:border-red-800/50 transition-colors duration-300">
                 <span className="font-display text-lg text-gradient-red">{client.initial}</span>
               </div>
@@ -140,8 +145,9 @@ export default function Clients() {
                 initial={{ opacity: 0, y: 30 }}
                 animate={inView ? { opacity: 1, y: 0 } : {}}
                 transition={{ delay: 0.6 + i * 0.12, duration: 0.6 }}
-                className="glass-card rounded-xl p-7 relative group hover:border-red-900/30 transition-all duration-300"
+                className="isolate overflow-hidden glass-card rounded-xl p-7 relative group hover:border-red-900/30 transition-all duration-300"
               >
+                <TileBg img={t.img} width={800} shade="strong" />
                 {/* Quote mark */}
                 <div className="font-display text-6xl text-gg-red/20 leading-none mb-3 -mt-2">"</div>
 

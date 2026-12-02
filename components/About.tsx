@@ -4,20 +4,21 @@ import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 import CountUp from 'react-countup'
 import { unsplash } from '@/lib/media'
+import TileBg from '@/components/TileBg'
 
 const milestones = [
-  { year: '2017', title: 'Founded', desc: 'Born from passion in South Africa — Gwap Galore Media opens its doors with a vision to redefine local storytelling.' },
-  { year: '2019', title: 'Breaking Ground', desc: 'First major broadcast partnerships with SABC 1, Mzansi Magic, and Moja Love. The vision starts taking shape.' },
-  { year: '2021', title: 'Going Premium', desc: 'Upgraded to full 4K/8K production. Weddings, corporates, and government projects elevate the brand nationally.' },
-  { year: '2023', title: 'Cinematic Excellence', desc: 'BET Tese Festival, Major League Gardens, SAFI — Gwap Galore takes the stage on Africa\'s biggest platforms.' },
-  { year: '2024+', title: 'Legacy in Motion', desc: 'Expanding into documentary production, drone cinematography, and international creative partnerships.' },
+  { year: '2017', title: 'Founded', desc: 'Born from passion in South Africa — Gwap Galore Media opens its doors with a vision to redefine local storytelling.', img: '1636706519609-988babca3dd5' },
+  { year: '2019', title: 'Breaking Ground', desc: 'First major broadcast partnerships with SABC 1, Mzansi Magic, and Moja Love. The vision starts taking shape.', img: '1606920669741-c8ba74262a94' },
+  { year: '2021', title: 'Going Premium', desc: 'Upgraded to full 4K/8K production. Weddings, corporates, and government projects elevate the brand nationally.', img: '1625690303837-654c9666d2d0' },
+  { year: '2023', title: 'Cinematic Excellence', desc: 'BET Tese Festival, Major League Gardens, SAFI — Gwap Galore takes the stage on Africa\'s biggest platforms.', img: '1540039155733-5bb30b53aa14' },
+  { year: '2024+', title: 'Legacy in Motion', desc: 'Expanding into documentary production, drone cinematography, and international creative partnerships.', img: '1473968512647-3e447244af8f' },
 ]
 
 const stats = [
-  { end: 100, suffix: '+', label: 'Productions Delivered' },
-  { end: 7, suffix: '+', label: 'Years of Excellence' },
-  { end: 500, suffix: '+', label: 'Clients Served' },
-  { end: 98, suffix: '%', label: 'Client Satisfaction' },
+  { end: 100, suffix: '+', label: 'Productions Delivered', img: '1612544409025-e1f6a56c1152' },
+  { end: 7, suffix: '+', label: 'Years of Excellence', img: '1485846234645-a62644f84728' },
+  { end: 500, suffix: '+', label: 'Clients Served', img: '1501386761578-eac5c94b800a' },
+  { end: 98, suffix: '%', label: 'Client Satisfaction', img: '1695281536457-01f9a07c575b' },
 ]
 
 export default function About() {
@@ -122,8 +123,9 @@ export default function About() {
                 initial={{ opacity: 0, scale: 0.85, y: 20 }}
                 animate={inView ? { opacity: 1, scale: 1, y: 0 } : {}}
                 transition={{ delay: 0.3 + i * 0.15, duration: 0.6 }}
-                className="glass-card rounded-lg p-6 text-center group hover:border-red-800/40 transition-all duration-300"
+                className="relative isolate overflow-hidden glass-card rounded-lg p-6 text-center group hover:border-red-800/40 transition-all duration-300"
               >
+                <TileBg img={stat.img} width={500} />
                 <div className="stat-number mb-2">
                   {inView && (
                     <CountUp end={stat.end} duration={2.5} delay={0.3 + i * 0.15} suffix={stat.suffix} />
@@ -163,7 +165,8 @@ export default function About() {
                   }`}
                 >
                   {/* Card */}
-                  <div className={`glass-card rounded-lg p-6 md:w-5/12 ${i % 2 === 0 ? 'md:text-right' : 'md:text-left'}`}>
+                  <div className={`group relative isolate overflow-hidden glass-card rounded-lg p-6 md:w-5/12 ${i % 2 === 0 ? 'md:text-right' : 'md:text-left'}`}>
+                    <TileBg img={m.img} width={800} shade="strong" />
                     <span className="font-display text-5xl text-gradient-red leading-none block mb-2">{m.year}</span>
                     <h4 className="font-heading font-bold text-white mb-2">{m.title}</h4>
                     <p className="font-heading text-white/50 text-sm leading-relaxed">{m.desc}</p>
