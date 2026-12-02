@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
+import { heroMedia } from '@/lib/media'
 
 const particles = Array.from({ length: 30 }, (_, i) => ({
   id: i,
@@ -32,6 +33,29 @@ export default function Hero() {
 
   return (
     <section className="relative min-h-screen flex flex-col overflow-hidden bg-gg-black">
+      {/* Cinematic background video (poster photo shows instantly; video fades in once loaded) */}
+      <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+        <img
+          src={heroMedia.poster}
+          alt=""
+          fetchPriority="high"
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+        <video
+          src={heroMedia.video}
+          poster={heroMedia.poster}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          className="absolute inset-0 w-full h-full object-cover motion-reduce:hidden"
+        />
+        {/* Darken + red-tint so the headline stays readable */}
+        <div className="absolute inset-0 bg-black/70" />
+        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-gg-black" />
+      </div>
+
       {/* Cinematic background grid */}
       <div className="absolute inset-0 grid-bg opacity-30" />
 
