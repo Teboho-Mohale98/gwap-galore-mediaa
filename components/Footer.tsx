@@ -9,7 +9,7 @@ const links = {
     'Event Coverage',
     'Content Creation',
     'Branding & Marketing',
-    'Audio Production',
+    'Audio & Dubbing',
   ],
   Company: [
     'About Us',
