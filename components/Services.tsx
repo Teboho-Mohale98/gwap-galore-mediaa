@@ -72,11 +72,11 @@ const services = [
         <path d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" strokeLinecap="round" strokeLinejoin="round"/>
       </svg>
     ),
-    title: 'Audio & Podcast Production',
+    title: 'Audio, Dubbing & Podcast Production',
     tag: 'AUDIO',
     img: '1559523161-0fc0d8b38a7a',
-    description: 'Studio-quality audio recording, podcast production, voice-over, and full media post-production with professional sound design.',
-    features: ['Studio recording', 'Podcast production', 'Voice-over', 'Sound design'],
+    description: 'Studio-quality audio recording, dubbing into local and international languages, podcast production, voice-over, and full post-production with professional sound design.',
+    features: ['Dubbing & ADR', 'Voice-over', 'Podcast production', 'Studio recording & sound design'],
   },
 ]
 
