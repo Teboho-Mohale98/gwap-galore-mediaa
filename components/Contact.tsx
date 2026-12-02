@@ -20,8 +20,27 @@ export default function Contact() {
   const [submitted, setSubmitted] = useState(false)
   const [form, setForm] = useState({ name: '', email: '', phone: '', service: '', date: '', message: '' })
 
+  const buildEnquiry = () => {
+    const details = [
+      `Name: ${form.name}`,
+      `Email: ${form.email}`,
+      form.phone ? `Phone: ${form.phone}` : null,
+      form.service ? `Service: ${form.service}` : null,
+      form.date ? `Date: ${form.date}` : null,
+    ].filter(Boolean)
+    return ['New booking enquiry — Gwap Galore Media website', details.join('\n'), form.message].join('\n\n')
+  }
+
+  const emailHref = () =>
+    `mailto:info@gwapgaloremedia.co.za?subject=${encodeURIComponent(
+      `Booking enquiry${form.service ? ` — ${form.service}` : ''} (${form.name})`
+    )}&body=${encodeURIComponent(buildEnquiry())}`
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
+    // Send the enquiry straight to the studio's WhatsApp, pre-filled.
+    const url = `https://wa.me/27680846191?text=${encodeURIComponent(buildEnquiry())}`
+    window.open(url, '_blank', 'noopener,noreferrer')
     setSubmitted(true)
   }
 
@@ -167,31 +186,52 @@ export default function Contact() {
                     <polyline points="20 6 9 17 4 12"/>
                   </svg>
                 </div>
-                <h3 className="font-display text-3xl text-white mb-3">MESSAGE SENT!</h3>
-                <p className="font-heading text-white/50 text-sm leading-relaxed">
-                  Thank you for reaching out. We'll get back to you within 24 hours to discuss your project.
+                <h3 className="font-display text-3xl text-white mb-3">ALMOST THERE!</h3>
+                <p className="font-heading text-white/50 text-sm leading-relaxed mb-6">
+                  We&apos;ve opened WhatsApp with your enquiry ready to go — just tap send.
+                  We&apos;ll get back to you within 24 hours.
                 </p>
+                <p className="font-heading text-white/30 text-xs mb-3">Prefer email, or WhatsApp didn&apos;t open?</p>
+                <div className="flex flex-wrap gap-3 justify-center">
+                  <a href={emailHref()} className="btn-primary text-white px-6 py-3 text-xs">
+                    Send by Email
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => setSubmitted(false)}
+                    className="border border-white/20 text-white/70 hover:text-white px-6 py-3 font-heading text-xs tracking-widest uppercase"
+                  >
+                    Edit Enquiry
+                  </button>
+                </div>
               </motion.div>
             ) : (
               <form onSubmit={handleSubmit} className="glass-card rounded-xl p-8 space-y-6">
                 <h3 className="font-heading font-black text-white text-lg mb-6">Send Us A Message</h3>
 
-                <div className="grid grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div>
-                    <label className="font-heading text-[10px] tracking-widest uppercase text-white/30 mb-2 block">Full Name *</label>
+                    <label htmlFor="enq-name" className="font-heading text-[10px] tracking-widest uppercase text-white/30 mb-2 block">Full Name *</label>
                     <input
+                      id="enq-name"
+                      name="name"
                       className={inputClass}
                       placeholder="Your name"
+                      autoComplete="name"
                       required
                       value={form.name}
                       onChange={e => setForm({...form, name: e.target.value})}
                     />
                   </div>
                   <div>
-                    <label className="font-heading text-[10px] tracking-widest uppercase text-white/30 mb-2 block">Phone / WhatsApp</label>
+                    <label htmlFor="enq-phone" className="font-heading text-[10px] tracking-widest uppercase text-white/30 mb-2 block">Phone / WhatsApp</label>
                     <input
+                      id="enq-phone"
+                      name="phone"
                       className={inputClass}
-                      placeholder="068 084 6191"
+                      placeholder="e.g. 082 123 4567"
+                      type="tel"
+                      autoComplete="tel"
                       value={form.phone}
                       onChange={e => setForm({...form, phone: e.target.value})}
                     />
@@ -199,11 +239,14 @@ export default function Contact() {
                 </div>
 
                 <div>
-                  <label className="font-heading text-[10px] tracking-widest uppercase text-white/30 mb-2 block">Email Address *</label>
+                  <label htmlFor="enq-email" className="font-heading text-[10px] tracking-widest uppercase text-white/30 mb-2 block">Email Address *</label>
                   <input
+                    id="enq-email"
+                    name="email"
                     className={inputClass}
                     type="email"
                     placeholder="your@email.com"
+                    autoComplete="email"
                     required
                     value={form.email}
                     onChange={e => setForm({...form, email: e.target.value})}
@@ -211,8 +254,10 @@ export default function Contact() {
                 </div>
 
                 <div>
-                  <label className="font-heading text-[10px] tracking-widest uppercase text-white/30 mb-2 block">Service Required</label>
+                  <label htmlFor="enq-service" className="font-heading text-[10px] tracking-widest uppercase text-white/30 mb-2 block">Service Required</label>
                   <select
+                    id="enq-service"
+                    name="service"
                     className={`${inputClass} cursor-pointer`}
                     value={form.service}
                     onChange={e => setForm({...form, service: e.target.value})}
@@ -224,8 +269,10 @@ export default function Contact() {
                 </div>
 
                 <div>
-                  <label className="font-heading text-[10px] tracking-widest uppercase text-white/30 mb-2 block">Event / Project Date</label>
+                  <label htmlFor="enq-date" className="font-heading text-[10px] tracking-widest uppercase text-white/30 mb-2 block">Event / Project Date</label>
                   <input
+                    id="enq-date"
+                    name="date"
                     className={inputClass}
                     type="date"
                     value={form.date}
@@ -235,8 +282,10 @@ export default function Contact() {
                 </div>
 
                 <div>
-                  <label className="font-heading text-[10px] tracking-widest uppercase text-white/30 mb-2 block">Tell Us About Your Project *</label>
+                  <label htmlFor="enq-message" className="font-heading text-[10px] tracking-widest uppercase text-white/30 mb-2 block">Tell Us About Your Project *</label>
                   <textarea
+                    id="enq-message"
+                    name="message"
                     className={`${inputClass} resize-none`}
                     rows={4}
                     placeholder="Describe your vision, project requirements, budget, and any special details..."
@@ -250,7 +299,7 @@ export default function Contact() {
                   type="submit"
                   className="w-full btn-primary text-white py-4 rounded-none"
                 >
-                  Send Enquiry
+                  Send Enquiry via WhatsApp
                 </button>
 
                 <p className="font-heading text-xs text-white/20 text-center">
