@@ -2,6 +2,7 @@
 
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
+import { unsplash } from '@/lib/media'
 
 const services = [
   {
@@ -12,6 +13,7 @@ const services = [
     ),
     title: 'Wedding Photography & Videography',
     tag: 'WEDDINGS',
+    img: '1519741497674-611481863552',
     description: 'Luxury cinematic wedding coverage with 4K/8K cameras, drone footage, and highlight films that last forever.',
     features: ['Full-day coverage', 'Cinematic highlight films', 'Drone footage', 'Premium lighting'],
   },
@@ -23,6 +25,7 @@ const services = [
     ),
     title: 'Corporate Media Production',
     tag: 'CORPORATE',
+    img: '1632187989763-c9c620420b4d',
     description: 'Brand documentaries, company profiles, commercial ads, and corporate event coverage that positions your brand as elite.',
     features: ['Brand documentaries', 'Commercial ads', 'Company profiles', 'Corporate events'],
   },
@@ -34,6 +37,7 @@ const services = [
     ),
     title: 'Event Coverage',
     tag: 'EVENTS',
+    img: '1514525253161-7a46d19cd819',
     description: 'From festivals and fashion shows to sports events and conferences — we capture energy with cinematic precision.',
     features: ['Festivals & sports', 'Fashion events', 'Conferences', 'Government events'],
   },
@@ -46,6 +50,7 @@ const services = [
     ),
     title: 'Content Creation',
     tag: 'DIGITAL',
+    img: '1611784728558-6c7d9b409cdf',
     description: 'Scroll-stopping social media reels, TikTok campaigns, Instagram content, and YouTube productions built for virality.',
     features: ['Instagram reels', 'TikTok content', 'YouTube production', 'Social campaigns'],
   },
@@ -57,6 +62,7 @@ const services = [
     ),
     title: 'Branding & Marketing',
     tag: 'BRANDING',
+    img: '1603201667230-bd139210db18',
     description: 'Full creative direction — graphic design, campaign strategy, digital marketing — everything your brand needs to dominate.',
     features: ['Graphic design', 'Campaign strategy', 'Digital marketing', 'Creative direction'],
   },
@@ -68,6 +74,7 @@ const services = [
     ),
     title: 'Audio & Podcast Production',
     tag: 'AUDIO',
+    img: '1559523161-0fc0d8b38a7a',
     description: 'Studio-quality audio recording, podcast production, voice-over, and full media post-production with professional sound design.',
     features: ['Studio recording', 'Podcast production', 'Voice-over', 'Sound design'],
   },
@@ -127,13 +134,25 @@ export default function Services() {
               initial={{ opacity: 0, y: 40 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: 0.3 + i * 0.1, duration: 0.6 }}
-              className="group glass-card rounded-lg p-7 hover:border-red-900/40 transition-all duration-500 cursor-default relative overflow-hidden"
+              className="group glass-card rounded-lg p-7 pt-0 hover:border-red-900/40 transition-all duration-500 cursor-default relative overflow-hidden"
             >
               {/* Hover bg glow */}
               <div
                 className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
                 style={{ background: 'radial-gradient(ellipse at top left, rgba(139,0,0,0.08) 0%, transparent 60%)' }}
               />
+
+              {/* Photo */}
+              <div className="relative -mx-7 mb-6 aspect-[16/9] overflow-hidden">
+                <img
+                  src={unsplash(service.img, 800)}
+                  alt={service.title}
+                  loading="lazy"
+                  decoding="async"
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-gg-black via-black/20 to-transparent" />
+              </div>
 
               {/* Tag */}
               <span className="font-heading text-[10px] tracking-[0.35em] uppercase text-gg-red font-bold mb-4 block">

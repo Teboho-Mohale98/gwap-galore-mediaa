@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import './globals.css'
+import { Analytics } from '@vercel/analytics/next'
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://gwap-galore-mediaa-pi.vercel.app'
 
@@ -44,6 +45,7 @@ export default function RootLayout({
       <body className="bg-gg-black text-gg-white antialiased">
         <div className="noise-overlay" aria-hidden="true" />
         {children}
+        <Analytics />
       </body>
     </html>
   )

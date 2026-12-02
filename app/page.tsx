@@ -18,6 +18,7 @@ import MarqueeBanner from '@/components/MarqueeBanner'
 const Navbar = dynamic(() => import('@/components/Navbar'), { ssr: false })
 const LoadingScreen = dynamic(() => import('@/components/LoadingScreen'), { ssr: false })
 const Cursor = dynamic(() => import('@/components/Cursor'), { ssr: false })
+const WhatsAppButton = dynamic(() => import('@/components/WhatsAppButton'), { ssr: false })
 
 const marqueeItems1 = [
   'CINEMATIC EXCELLENCE', 'LUXURY PRODUCTION', 'SOUTH AFRICAN', 'WEDDING FILMS',
@@ -84,6 +85,7 @@ export default function Home() {
       </main>
 
       <Footer />
+      <WhatsAppButton />
     </>
   )
 }
