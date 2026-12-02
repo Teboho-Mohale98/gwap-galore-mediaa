@@ -17,7 +17,7 @@ productions and a full portfolio.
 
 ## Tech
 
-`Next.js 16` · `React` · `TypeScript` · `Tailwind CSS` · `GSAP` · `Framer Motion` · `Lenis`
+`Next.js 16` · `React 19` · `TypeScript` · `Tailwind CSS` · `GSAP` · `Framer Motion` · `Lenis`
 
 ## Getting started
 
