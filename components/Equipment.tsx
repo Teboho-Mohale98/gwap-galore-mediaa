@@ -2,6 +2,7 @@
 
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
+import TileBg from '@/components/TileBg'
 
 const equipment = [
   {
@@ -12,6 +13,7 @@ const equipment = [
       </svg>
     ),
     name: '4K / 8K Cameras',
+    img: '1612548403247-aa2873e9422d',
     spec: 'Cinema-Grade',
     desc: 'Sony FX6, RED Komodo-class sensors delivering stunning detail in every frame.',
   },
@@ -22,6 +24,7 @@ const equipment = [
       </svg>
     ),
     name: 'DJI Drone Systems',
+    img: '1507582020474-9a35b7d455d9',
     spec: 'Aerial Cinematography',
     desc: 'DJI Inspire 3 & Mavic 3 Pro for sweeping cinematic aerial shots.',
   },
@@ -33,6 +36,7 @@ const equipment = [
       </svg>
     ),
     name: 'Gimbal Stabilizers',
+    img: '1776658901346-5e39a5932ad4',
     spec: 'Zero-Shake',
     desc: 'DJI RS 3 Pro & Ronin for buttery-smooth cinematic movement.',
   },
@@ -43,6 +47,7 @@ const equipment = [
       </svg>
     ),
     name: 'Premium Lighting',
+    img: '1471341971476-ae15ff5dd4ea',
     spec: 'Studio-Grade',
     desc: 'Aputure 600D Pro, LED panels, and custom lighting setups for any environment.',
   },
@@ -53,6 +58,7 @@ const equipment = [
       </svg>
     ),
     name: 'Wireless Audio',
+    img: '1478737270239-2f02b77fc618',
     spec: 'Studio-Quality',
     desc: 'Sennheiser, Rode Wireless GO II — crystal clear audio capture in any setting.',
   },
@@ -64,18 +70,19 @@ const equipment = [
       </svg>
     ),
     name: 'Professional Editing Suite',
+    img: '1490810194309-344b3661ba39',
     spec: 'Post-Production',
     desc: 'DaVinci Resolve Studio, Adobe CC — color grading and editing at the highest level.',
   },
 ]
 
 const specs = [
-  { label: 'Max Resolution', value: '8K' },
-  { label: 'Frame Rate', value: '240fps' },
-  { label: 'Dynamic Range', value: '15+ Stops' },
-  { label: 'Drone Height', value: '400m AGL' },
-  { label: 'Audio Quality', value: '32-bit Float' },
-  { label: 'Color Grading', value: 'HDR' },
+  { label: 'Max Resolution', value: '8K', img: '1757845524683-611470b2d7ce' },
+  { label: 'Frame Rate', value: '240fps', img: '1574717024653-61fd2cf4d44d' },
+  { label: 'Dynamic Range', value: '15+ Stops', img: '1609619385002-f40f1df9b7eb' },
+  { label: 'Drone Height', value: '400m AGL', img: '1473968512647-3e447244af8f' },
+  { label: 'Audio Quality', value: '32-bit Float', img: '1559523161-0fc0d8b38a7a' },
+  { label: 'Color Grading', value: 'HDR', img: '1681137063068-081072cf04b4' },
 ]
 
 export default function Equipment() {
@@ -140,8 +147,9 @@ export default function Equipment() {
               initial={{ opacity: 0, scale: 0.9 }}
               animate={inView ? { opacity: 1, scale: 1 } : {}}
               transition={{ delay: 0.3 + i * 0.06 }}
-              className="glass-card rounded-lg p-4 text-center border-t border-t-gg-red/20"
+              className="group relative isolate overflow-hidden glass-card rounded-lg p-4 text-center border-t border-t-gg-red/20"
             >
+              <TileBg img={spec.img} width={400} />
               <div className="font-display text-2xl text-gradient-red mb-1">{spec.value}</div>
               <div className="font-heading text-[9px] tracking-widest uppercase text-white/30">{spec.label}</div>
             </motion.div>
@@ -156,8 +164,9 @@ export default function Equipment() {
               initial={{ opacity: 0, y: 30 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: 0.4 + i * 0.08, duration: 0.6 }}
-              className="glass-card rounded-lg p-6 group hover:border-white/15 transition-all duration-400 cursor-default relative overflow-hidden"
+              className="isolate glass-card rounded-lg p-6 group hover:border-white/15 transition-all duration-400 cursor-default relative overflow-hidden"
             >
+              <TileBg img={eq.img} width={700} />
               {/* Chrome border effect on hover */}
               <div
                 className="absolute top-0 left-0 right-0 h-px opacity-0 group-hover:opacity-100 transition-opacity duration-400"

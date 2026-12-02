@@ -3,6 +3,7 @@
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 import { unsplash } from '@/lib/media'
+import TileBg from '@/components/TileBg'
 
 const socialPosts = [
   { type: 'reel', label: 'Wedding Reel', views: '24K', tag: '#WeddingCinema', color: '#1a0f0f', img: '1695281535578-ce371088bb3e' },
@@ -16,6 +17,7 @@ const socialPosts = [
 const platforms = [
   {
     name: 'Instagram',
+    img: '1611926653458-09294b3142bf',
     handle: '@gwapgaloremedia',
     followers: '12.4K',
     icon: (
@@ -27,6 +29,7 @@ const platforms = [
   },
   {
     name: 'TikTok',
+    img: '1724862936518-ae7fcfc052c1',
     handle: '@gwapgaloremedia',
     followers: '31.8K',
     icon: (
@@ -38,6 +41,7 @@ const platforms = [
   },
   {
     name: 'YouTube',
+    img: '1594394489098-74ac04c0fc2e',
     handle: 'Gwap Galore Media',
     followers: '4.2K',
     icon: (
@@ -49,6 +53,7 @@ const platforms = [
   },
   {
     name: 'Facebook',
+    img: '1603126004251-d01882b9bfd3',
     handle: 'Gwap Galore Media',
     followers: '6.9K',
     icon: (
@@ -112,8 +117,9 @@ export default function Social() {
               initial={{ opacity: 0, y: 30 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: 0.3 + i * 0.1, duration: 0.5 }}
-              className="glass-card rounded-xl p-5 text-center group hover:scale-105 transition-all duration-300 cursor-pointer"
+              className="relative isolate overflow-hidden glass-card rounded-xl p-5 text-center group hover:scale-105 transition-all duration-300 cursor-pointer"
             >
+              <TileBg img={p.img} width={500} />
               <div
                 className="w-12 h-12 rounded-full mx-auto mb-3 flex items-center justify-center transition-all duration-300 group-hover:shadow-lg"
                 style={{ background: `${p.color}20`, color: p.color }}

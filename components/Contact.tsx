@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { motion, useInView } from 'framer-motion'
+import TileBg from '@/components/TileBg'
 
 const services = [
   'Wedding Photography & Videography',
@@ -168,12 +169,13 @@ export default function Contact() {
             {/* Trust badges */}
             <div className="grid grid-cols-2 gap-3">
               {[
-                { icon: '🏆', label: 'Award-Winning', sub: 'Production Quality' },
-                { icon: '📸', label: '4K / 8K', sub: 'Cinema Grade' },
-                { icon: '⚡', label: 'Fast Delivery', sub: 'On-time Always' },
-                { icon: '🎬', label: 'TV Broadcast', sub: 'Ready Output' },
+                { icon: '🏆', label: 'Award-Winning', img: '1540039155733-5bb30b53aa14', sub: 'Production Quality' },
+                { icon: '📸', label: '4K / 8K', img: '1612548403247-aa2873e9422d', sub: 'Cinema Grade' },
+                { icon: '⚡', label: 'Fast Delivery', img: '1574717024653-61fd2cf4d44d', sub: 'On-time Always' },
+                { icon: '🎬', label: 'TV Broadcast', img: '1606920669741-c8ba74262a94', sub: 'Ready Output' },
               ].map((badge) => (
-                <div key={badge.label} className="glass-card rounded-lg p-4 flex items-center gap-3">
+                <div key={badge.label} className="group relative isolate overflow-hidden glass-card rounded-lg p-4 flex items-center gap-3">
+                  <TileBg img={badge.img} width={400} />
                   <span className="text-2xl">{badge.icon}</span>
                   <div>
                     <div className="font-heading font-bold text-white text-xs">{badge.label}</div>

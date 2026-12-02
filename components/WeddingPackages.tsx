@@ -2,11 +2,13 @@
 
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
+import { unsplash } from '@/lib/media'
 
 const packages = [
   {
     name: 'Essential Elegance',
     tier: 'STARTER',
+    img: '1529519195486-16945f0fb37f',
     tagline: 'The perfect foundation for your special day',
     color: 'silver',
     features: [
@@ -22,6 +24,7 @@ const packages = [
   {
     name: 'Signature Experience',
     tier: 'PREMIUM',
+    img: '1633150747731-c945ec51b663',
     tagline: 'The ultimate cinematic wedding experience',
     color: 'gold',
     popular: true,
@@ -115,13 +118,23 @@ export default function WeddingPackages() {
                 </div>
               )}
 
+              {/* Background photo */}
+              <img
+                src={unsplash(pkg.img, 1000)}
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+
               {/* Card background */}
               <div
                 className="absolute inset-0 transition-all duration-500"
                 style={{
                   background: pkg.popular
-                    ? 'linear-gradient(145deg, rgba(139,0,0,0.15) 0%, rgba(8,8,8,0.95) 100%)'
-                    : 'linear-gradient(145deg, rgba(26,26,26,0.9) 0%, rgba(8,8,8,0.95) 100%)',
+                    ? 'linear-gradient(160deg, rgba(139,0,0,0.45) 0%, rgba(8,8,8,0.88) 45%, rgba(8,8,8,0.95) 100%)'
+                    : 'linear-gradient(160deg, rgba(26,26,26,0.55) 0%, rgba(8,8,8,0.88) 45%, rgba(8,8,8,0.95) 100%)',
                 }}
               />
               <div
