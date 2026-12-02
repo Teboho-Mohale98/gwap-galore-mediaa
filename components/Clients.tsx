@@ -35,7 +35,7 @@ const testimonials = [
     author: 'Brand Manager',
     company: 'Corporate Client',
     initials: 'BM',
-    img: '1632187981988-40f3cbaeef5e',
+    img: '1573164574397-dd250bc8a598',
   },
 ]
 
