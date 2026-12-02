@@ -2,14 +2,15 @@
 
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
+import { unsplash } from '@/lib/media'
 
 const socialPosts = [
-  { type: 'reel', label: 'Wedding Reel', views: '24K', tag: '#WeddingCinema', color: '#1a0f0f' },
-  { type: 'photo', label: 'Corporate Shoot', views: '8.2K', tag: '#BrandFilm', color: '#0f0f1a' },
-  { type: 'reel', label: 'BTS Festival', views: '41K', tag: '#BehindTheScenes', color: '#1a0f0f' },
-  { type: 'photo', label: 'Fashion Shoot', views: '19K', tag: '#SAFI2024', color: '#1a0f1a' },
-  { type: 'reel', label: 'Drone Footage', views: '67K', tag: '#DroneCinema', color: '#0f1a1a' },
-  { type: 'photo', label: 'Event Coverage', views: '12K', tag: '#MajorLeague', color: '#1a1a0f' },
+  { type: 'reel', label: 'Wedding Reel', views: '24K', tag: '#WeddingCinema', color: '#1a0f0f', img: '1695281535578-ce371088bb3e' },
+  { type: 'photo', label: 'Corporate Shoot', views: '8.2K', tag: '#BrandFilm', color: '#0f0f1a', img: '1515634928627-2a4e0dae3ddf' },
+  { type: 'reel', label: 'BTS Festival', views: '41K', tag: '#BehindTheScenes', color: '#1a0f0f', img: '1603126004251-d01882b9bfd3' },
+  { type: 'photo', label: 'Fashion Shoot', views: '19K', tag: '#SAFI2024', color: '#1a0f1a', img: '1543728069-a3f97c5a2f32' },
+  { type: 'reel', label: 'Drone Footage', views: '67K', tag: '#DroneCinema', color: '#0f1a1a', img: '1487466365202-1afdb86c764e' },
+  { type: 'photo', label: 'Event Coverage', views: '12K', tag: '#MajorLeague', color: '#1a1a0f', img: '1660675133902-acd1b057f75d' },
 ]
 
 const platforms = [
@@ -143,8 +144,13 @@ export default function Social() {
               className="relative aspect-square rounded-lg overflow-hidden group cursor-pointer"
               style={{ background: post.color }}
             >
-              {/* Grid pattern */}
-              <div className="absolute inset-0 grid-bg opacity-20" />
+              <img
+                src={unsplash(post.img, 500)}
+                alt={post.label}
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+              />
 
               {/* Reel indicator */}
               {post.type === 'reel' && (
