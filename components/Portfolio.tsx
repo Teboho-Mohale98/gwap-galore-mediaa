@@ -9,7 +9,7 @@ const categories = ['All', 'Weddings', 'Corporate', 'Fashion', 'Sports', 'Events
 const portfolio = [
   { id: 1, title: 'Luxury Vineyard Wedding', category: 'Weddings', size: 'large', color: '#2d1b1b', img: '1695281536457-01f9a07c575b' },
   { id: 2, title: 'BET Tese Festival', category: 'Events', size: 'medium', color: '#1a1a2e', img: '1540039155733-5bb30b53aa14' },
-  { id: 3, title: 'Corporate Brand Film', category: 'Corporate', size: 'small', color: '#1a2d1a', img: '1632187981988-40f3cbaeef5e' },
+  { id: 3, title: 'Corporate Brand Film', category: 'Corporate', size: 'small', color: '#1a2d1a', img: '1739298061740-5ed03045b280' },
   { id: 4, title: 'SAFI Fashion Show', category: 'Fashion', size: 'medium', color: '#2d1a2d', img: '1733322992706-1210ca79f4df' },
   { id: 5, title: 'PSL Sports Coverage', category: 'Sports', size: 'small', color: '#1a1a1a', img: '1522778119026-d647f0596c20' },
   { id: 6, title: 'Major League Gardens', category: 'Events', size: 'large', color: '#2d2d1a', img: '1470229722913-7c0e2dbbafd3' },
@@ -17,7 +17,7 @@ const portfolio = [
   { id: 8, title: 'Street Culture Doc', category: 'Docs', size: 'small', color: '#2d1b1a', img: '1504293424273-dd6b2465e6b5' },
   { id: 9, title: 'Garden Wedding Ceremony', category: 'Weddings', size: 'small', color: '#1b2d1b', img: '1633150747731-c945ec51b663' },
   { id: 10, title: 'Macufe Festival 2017', category: 'Events', size: 'medium', color: '#1a1a2d', img: '1501386761578-eac5c94b800a' },
-  { id: 11, title: 'Brand Campaign Shoot', category: 'Corporate', size: 'large', color: '#2d1a1a', img: '1594394489098-74ac04c0fc2e' },
+  { id: 11, title: 'Brand Campaign Shoot', category: 'Corporate', size: 'large', color: '#2d1a1a', img: '1769636929931-c847a82b34f8' },
   { id: 12, title: 'Urban Fashion Editorial', category: 'Fashion', size: 'small', color: '#1a2d1a', img: '1554881070-74595ca2b74c' },
 ]
 
