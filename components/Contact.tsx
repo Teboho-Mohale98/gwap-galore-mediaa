@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion, useInView } from 'framer-motion'
 
 const services = [
@@ -19,6 +19,21 @@ export default function Contact() {
   const inView = useInView(ref, { once: true, amount: 0.1 })
   const [submitted, setSubmitted] = useState(false)
   const [form, setForm] = useState({ name: '', email: '', phone: '', service: '', date: '', message: '' })
+
+  // Packages elsewhere on the page can pre-fill the form
+  useEffect(() => {
+    const onEnquire = (e: Event) => {
+      const { service, message } = (e as CustomEvent<{ service?: string; message?: string }>).detail || {}
+      setSubmitted(false)
+      setForm((f) => ({
+        ...f,
+        service: service ?? f.service,
+        message: f.message.trim() ? f.message : message ?? '',
+      }))
+    }
+    window.addEventListener('gg:enquire', onEnquire)
+    return () => window.removeEventListener('gg:enquire', onEnquire)
+  }, [])
 
   const buildEnquiry = () => {
     const details = [
