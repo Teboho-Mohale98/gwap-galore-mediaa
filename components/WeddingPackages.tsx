@@ -7,7 +7,6 @@ const packages = [
   {
     name: 'Essential Elegance',
     tier: 'STARTER',
-    price: 'R9 000',
     tagline: 'The perfect foundation for your special day',
     color: 'silver',
     features: [
@@ -23,7 +22,6 @@ const packages = [
   {
     name: 'Signature Experience',
     tier: 'PREMIUM',
-    price: 'R12 000',
     tagline: 'The ultimate cinematic wedding experience',
     color: 'gold',
     popular: true,
@@ -145,14 +143,16 @@ export default function WeddingPackages() {
                 <h3 className="font-heading font-black text-white text-2xl mb-2">{pkg.name}</h3>
                 <p className="font-heading text-white/40 text-sm mb-8">{pkg.tagline}</p>
 
-                {/* Price */}
+                {/* Quote prompt (prices intentionally not shown) */}
                 <div className="mb-8 pb-8 border-b border-white/10">
-                  <div className={`font-display text-[clamp(3rem,7vw,4.5rem)] leading-none mb-1 ${
+                  <div className={`font-display text-[clamp(2.25rem,5vw,3.25rem)] leading-none mb-2 ${
                     pkg.popular ? 'text-gradient-red' : 'text-gradient-chrome'
                   }`}>
-                    {pkg.price}
+                    TAILORED TO YOUR DAY
                   </div>
-                  <span className="font-heading text-xs text-white/30 tracking-widest uppercase">Once-off package</span>
+                  <span className="font-heading text-xs text-white/40 tracking-widest uppercase">
+                    Personalised quote within 24 hours
+                  </span>
                 </div>
 
                 {/* Features */}
@@ -169,14 +169,25 @@ export default function WeddingPackages() {
 
                 {/* CTA */}
                 <button
-                  onClick={() => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })}
+                  onClick={() => {
+                    // Pre-fill the enquiry form with this package, then jump to it
+                    window.dispatchEvent(
+                      new CustomEvent('gg:enquire', {
+                        detail: {
+                          service: 'Wedding Photography & Videography',
+                          message: `Hi Gwap Galore Media, I'm interested in the ${pkg.name} wedding package. Please send me a quote.`,
+                        },
+                      })
+                    )
+                    document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })
+                  }}
                   className={`w-full py-4 font-heading font-bold text-sm tracking-widest uppercase transition-all duration-300 rounded-lg ${
                     pkg.popular
                       ? 'bg-gradient-to-r from-red-900 to-gg-red text-white hover:shadow-red-glow hover:scale-[1.02]'
                       : 'border border-white/20 text-white hover:border-gg-red hover:text-gg-red'
                   }`}
                 >
-                  Book This Package
+                  Get My Quote
                 </button>
               </div>
             </motion.div>
@@ -190,7 +201,7 @@ export default function WeddingPackages() {
           transition={{ delay: 0.9 }}
           className="text-center font-heading text-xs text-white/30 mt-10 tracking-wide"
         >
-          * Custom packages available. All prices exclude travel outside Gauteng. Contact us for destination weddings.
+          Every package can be tailored to your day — including destination weddings anywhere in South Africa and beyond. Limited dates each season, so enquire early.
         </motion.p>
       </div>
     </section>
